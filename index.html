@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXPEDIENTE 07</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d0b;color:#b8eac7;
+ font-family:monospace;min-height:100vh;
+ display:flex;justify-content:center;align-items:center;
+ padding:20px
+}
+main{
+ width:100%;max-width:650px;border:1px solid #28613c;
+ padding:28px;background:#0c1510;
+ box-shadow:0 0 30px #123b25
+}
+h1{text-align:center;color:#60ef91;letter-spacing:5px}
+h2{color:#62e98b}
+.tag{text-align:center;color:#e4b75b;font-size:12px}
+.line{border-top:1px solid #28613c;margin:22px 0}
+p{line-height:1.7}
+input{
+ width:100%;padding:14px;background:#050a07;
+ color:#8bffad;border:1px solid #34734a;
+ font-family:monospace;font-size:16px;margin:12px 0
+}
+button{
+ width:100%;padding:14px;background:#174b2a;
+ color:white;border:1px solid #5be889;
+ font-family:monospace;font-size:15px;cursor:pointer
+}
+button:hover{background:#236b3b}
+.small{font-size:12px;color:#829b89}
+#game{display:none}
+#message{margin-top:15px;min-height:24px}
+</style>
+</head>
+<body>
+<main>
+<div class="tag">SISTEMA DE SEGURIDAD // ARCHIVO 07</div>
+<h1>EXPEDIENTE 07</h1>
+<div class="line"></div>
+
+<section id="gate">
+<h2>⚠ ACCESO RESTRINGIDO</h2>
+<p>Este expediente se encuentra protegido.</p>
+<p>Antes de continuar, responde:</p>
+<p><b>¿Qué letra aparece una vez en MINUTO, dos veces en MOMENTO y nunca en MIL AÑOS?</b></p>
+<input id="entry" placeholder="Introduce la respuesta">
+<button onclick="enter()">SOLICITAR ACCESO</button>
+<div id="gateMsg"></div>
+</section>
+
+<section id="game">
+<div class="tag">IDENTIDAD: INVESTIGADOR</div>
+<h2 id="levelTitle"></h2>
+<p id="description"></p>
+<div class="line"></div>
+<p id="puzzle"></p>
+<input id="answer" placeholder="Introduce tu respuesta">
+<button onclick="check()">VERIFICAR RESPUESTA</button>
+<div id="message"></div>
+<p class="small" id="progress"></p>
+</section>
+
+<section id="finish" style="display:none">
+<h2>ACCESO CONCEDIDO</h2>
+<p>Has superado las cinco pruebas.</p>
+<p>Has demostrado tu capacidad de análisis.</p>
+<h1>EXPEDIENTE 07</h1>
+<p>La palabra final es: <b>ORIGEN</b></p>
+<p class="small">FIN DEL EXPERIMENTO.</p>
+</section>
+</main>
+
+<script>
+const levels=[
+{
+title:"NIVEL 01 // BINARIO",
+description:"Cada grupo representa un carácter. Descifra el mensaje.",
+puzzle:"01000001 01000010 01010010 01000101",
+answer:"ABRE"
+},
+{
+title:"NIVEL 02 // MORSE",
+description:"Los puntos y las rayas forman letras.",
+puzzle:"-.-. .-.. .- ...- .",
+answer:"CLAVE"
+},
+{
+title:"NIVEL 03 // CIFRADO CESAR",
+description:"El mensaje fue desplazado tres posiciones hacia adelante en el alfabeto. Recupera el texto original.",
+puzzle:"OD SXHUWD",
+answer:"LA PUERTA"
+},
+{
+title:"NIVEL 04 // HEXADECIMAL",
+description:"Interpreta los valores hexadecimales como caracteres.",
+puzzle:"53 45 4C 4C 4F",
+answer:"SELLO"
+},
+{
+title:"NIVEL 05 // BASE64",
+description:"Este mensaje está codificado. Encuentra su contenido.",
+puzzle:"U0VHVUlS",
+answer:"SEGUIR"
+}
+];
+
+let current=0;
+
+function enter(){
+ const value=document.getElementById("entry").value.trim().toUpperCase();
+ if(value==="M"){
+  document.getElementById("gate").style.display="none";
+  document.getElementById("game").style.display="block";
+  showLevel();
+ }else{
+  document.getElementById("gateMsg").textContent="ACCESO DENEGADO. RESPUESTA INCORRECTA.";
+ }
+}
+
+function showLevel(){
+ const l=levels[current];
+ document.getElementById("levelTitle").textContent=l.title;
+ document.getElementById("description").textContent=l.description;
+ document.getElementById("puzzle").textContent=l.puzzle;
+ document.getElementById("answer").value="";
+ document.getElementById("message").textContent="";
+ document.getElementById("progress").textContent=
+ "PRUEBA "+(current+1)+" DE "+levels.length;
+}
+
+function check(){
+ const value=document.getElementById("answer").value
+ .trim().toUpperCase().normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"");
+ const expected=levels[current].answer;
+
+ if(value===expected){
+  current++;
+  if(current===levels.length){
+   document.getElementById("game").style.display="none";
+   document.getElementById("finish").style.display="block";
+  }else{
+   document.getElementById("message").textContent="CORRECTO. SIGUIENTE NIVEL DESBLOQUEADO.";
+   setTimeout(showLevel,1000);
+  }
+ }else{
+  document.getElementById("message").textContent=
+  "RESPUESTA INCORRECTA. INTENTA DE NUEVO.";
+ }
+}
+</script>
+</body>
+</html>
